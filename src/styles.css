@@ -453,6 +453,23 @@ button { border: 0; font: inherit; }
   text-shadow: var(--text-shadow);
 }
 
+.detail-contact {
+  margin-top: 10px;
+  font-family: var(--baskerville);
+  line-height: 1.3;
+  text-shadow: var(--text-shadow);
+}
+
+.detail-contact__name { display: block; font-size: 1rem; }
+
+.detail-contact a {
+  font-size: .9rem;
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(253, 246, 234, .45);
+  pointer-events: auto;
+}
+
 /* ---------- Smaller screens ---------- */
 
 @media (max-width: 1500px) {
@@ -485,6 +502,9 @@ button { border: 0; font: inherit; }
   .detail dt { font-size: 2rem; }
   .detail-title { margin-top: 6px; font-size: 1.05rem; }
   .detail-note { font-size: .78rem; }
+  .detail-contact { margin-top: 6px; }
+  .detail-contact__name { font-size: .82rem; }
+  .detail-contact a { font-size: .76rem; }
   .closing h2 { font-size: 2rem; }
 }
 

@@ -7,5 +7,10 @@ export const EVENT = {
   time: "3:30 pm",
   area: "Morgah, Rawalpindi",
   address: "House 30, Lane 4, Army Offices Colony Morgah, Rawalpindi",
-  contact: "To be announced",
+  // Shown in this order on the details page.
+  contacts: [
+    { name: "Brig. Maqsud Ahmed", phone: "0312 7775454" },
+    { name: "Maj. Hameedullah", phone: "0335 3233113" },
+    { name: "Hamza Maqsud", phone: "0339 0067473" },
+  ],
 };

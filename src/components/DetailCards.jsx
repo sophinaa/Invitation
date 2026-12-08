@@ -1,6 +1,7 @@
 import { EVENT } from "../event.js";
 
-const TBA = "To be announced";
+// "0312 7775454" -> "+923127775454", so the link dials from abroad too.
+const telHref = (phone) => `tel:+92${phone.replace(/\D/g, "").replace(/^0/, "")}`;
 
 function detailItems() {
   const daysLeft = Math.max(0, Math.ceil((EVENT.date - Date.now()) / 86400000));
@@ -8,11 +9,7 @@ function detailItems() {
     { kicker: "Date", title: EVENT.dateText, note: `${EVENT.day} · ${daysLeft} days to go` },
     { kicker: "Time", title: EVENT.time, note: EVENT.day },
     { kicker: "Location", title: EVENT.area, note: EVENT.address },
-    {
-      kicker: "Contact",
-      title: EVENT.contact,
-      note: EVENT.contact === TBA ? "We’ll update this once it’s confirmed." : "",
-    },
+    { kicker: "Contact", contacts: EVENT.contacts },
   ];
 }
 
@@ -25,8 +22,14 @@ export default function DetailCards() {
         {detailItems().map((item) => (
           <div className="detail" key={item.kicker}>
             <dt>{item.kicker}</dt>
-            <dd className="detail-title">{item.title}</dd>
+            {item.title && <dd className="detail-title">{item.title}</dd>}
             {item.note && <dd className="detail-note">{item.note}</dd>}
+            {item.contacts?.map((c) => (
+              <dd className="detail-contact" key={c.phone}>
+                <span className="detail-contact__name">{c.name}</span>
+                <a href={telHref(c.phone)}>{c.phone}</a>
+              </dd>
+            ))}
           </div>
         ))}
       </dl>
