@@ -45,8 +45,8 @@ export function useCinema(ref) {
       const sink = Math.pow(smoothstep(700, 1350, s), 1.5);
       const names = segment(s, 1000, 1280, 1580, 1820);
       const locket = segment(s, 1880, 2220, 2620, 2880);
-      const cards = Math.pow(smoothstep(2860, 3500, s), 1.55);
-      const cardsControls = smoothstep(3300, 3600, s);
+      const cards = smoothstep(2680, 3120, s); // slides in as the locket fades
+      const cardsControls = smoothstep(3000, 3250, s);
       const progress = clamp(s / 2900);
       const blur = launch; // stays blurred through the details page
       const panelY = (seg) => `calc(-50% + ${-seg.exit * 86 + (1 - seg.enter) * 58}px)`;
@@ -83,7 +83,7 @@ export function useCinema(ref) {
       set("--locket-y", panelY(locket));
       set("--locket-scale", (0.94 + locket.enter * 0.06).toFixed(4));
 
-      set("--cards-x", `${(1 - cards) * 420}vw`);
+      set("--cards-x", `${(1 - cards) * 110}vw`);
       set("--cards-visibility", cards > 0.01 ? "visible" : "hidden");
       set("--closing-opacity", cardsControls.toFixed(4));
 

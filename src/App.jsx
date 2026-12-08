@@ -4,6 +4,7 @@ import Envelope from "./components/Envelope.jsx";
 import Locket from "./components/Locket.jsx";
 import DetailCards from "./components/DetailCards.jsx";
 import { EVENT } from "./event.js";
+import { asset } from "./asset.js";
 
 // One pinned stage; scrolling through the tall section plays the layers.
 export default function App() {
@@ -25,7 +26,7 @@ export default function App() {
             <Envelope />
             <div className="locket-panel">
               <Locket />
-              <p className="monogram">A &amp; A</p>
+              <img className="monogram" src={asset("assets/monogram.png")} alt="A & A" />
             </div>
             <div className="water"></div>
           </div>
@@ -38,10 +39,11 @@ export default function App() {
               <span className="amp">&amp;</span>
               Alizea Maqsud Ahmed
             </h2>
-            <dl className="facts">
-              <div><dt>{EVENT.day}</dt><dd>{EVENT.dateText}</dd></div>
-              <div><dt>{EVENT.time}</dt></div>
-            </dl>
+            <div className="when">
+              <p className="when__day">{EVENT.day}</p>
+              <p className="when__date">{EVENT.dateLong}</p>
+              <p className="when__time">{EVENT.timeWords}</p>
+            </div>
           </section>
 
           <DetailCards />
