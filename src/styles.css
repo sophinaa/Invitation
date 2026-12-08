@@ -418,12 +418,13 @@ button { border: 0; font: inherit; }
   pointer-events: none;
 }
 
+/* Cormorant Garamond Light, like the date on the names page */
 .closing h2 {
   font-family: var(--serif);
-  font-size: 3.4rem;
-  font-weight: 500;
-  line-height: .95;
-  text-shadow: 0 16px 38px rgba(20, 30, 15, .32);
+  font-size: 3rem;
+  font-weight: 300;
+  line-height: 1.1;
+  text-shadow: var(--text-shadow);
 }
 
 .closing p {
@@ -481,7 +482,7 @@ button { border: 0; font: inherit; }
   .detail-contact { margin-top: 6px; }
   .detail-contact__name { font-size: .82rem; }
   .detail-contact a { font-size: .76rem; }
-  .closing h2 { font-size: 2rem; }
+  .closing h2 { font-size: clamp(1.25rem, 6.4vw, 1.75rem); white-space: nowrap; }
 }
 
 @media (prefers-reduced-motion: reduce) {

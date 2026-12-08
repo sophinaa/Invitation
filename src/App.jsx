@@ -35,9 +35,9 @@ export default function App() {
             <p className="bismillah" lang="ar" dir="rtl">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
             <p className="eyebrow">Announcing the Nikkah of</p>
             <h2>
-              Capt. Muhammad Abdullah Hameed
+              Capt. Muhammad Abdullah
               <span className="amp">&amp;</span>
-              Alizea Maqsud Ahmed
+              Alizea Maqsud<br />Ahmed
             </h2>
             <div className="when">
               <p className="when__day">{EVENT.day}</p>
