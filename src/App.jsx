@@ -40,7 +40,7 @@ export default function App() {
             </h2>
             <dl className="facts">
               <div><dt>{EVENT.day}</dt><dd>{EVENT.dateText}</dd></div>
-              <div><dt>{EVENT.time}</dt><dd>{EVENT.area}, insha’Allah</dd></div>
+              <div><dt>{EVENT.time}</dt></div>
             </dl>
           </section>
 

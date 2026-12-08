@@ -19,7 +19,6 @@ const segment = (s, a, b, c, d) => {
 export function useCinema(ref) {
   useEffect(() => {
     const section = ref.current;
-    const controls = section.querySelector(".cards-controls");
     const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
     const set = (name, value) => section.style.setProperty(name, value);
 
@@ -49,7 +48,7 @@ export function useCinema(ref) {
       const cards = Math.pow(smoothstep(2860, 3500, s), 1.55);
       const cardsControls = smoothstep(3300, 3600, s);
       const progress = clamp(s / 2900);
-      const blur = launch * (1 - smoothstep(2620, 2880, s));
+      const blur = launch; // stays blurred through the details page
       const panelY = (seg) => `calc(-50% + ${-seg.exit * 86 + (1 - seg.enter) * 58}px)`;
 
       set("--sky-x", `${px * -12}px`);
@@ -86,9 +85,7 @@ export function useCinema(ref) {
 
       set("--cards-x", `${(1 - cards) * 420}vw`);
       set("--cards-visibility", cards > 0.01 ? "visible" : "hidden");
-      set("--controls-opacity", cardsControls.toFixed(4));
       set("--closing-opacity", cardsControls.toFixed(4));
-      controls?.classList.toggle("is-ready", cardsControls > 0.98);
 
       if (
         Math.abs(smooth - target) > 0.08 ||
