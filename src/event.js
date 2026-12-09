@@ -14,6 +14,7 @@ export const EVENT = {
   contacts: [
     { name: "Brig. Maqsud Ahmed", phone: "0312 7775454" },
     { name: "Maj. Hameedullah", phone: "0335 3233113" },
+    { name: "Hamza Hameed", phone: "0310 9833908" },
     { name: "Hamza Maqsud", phone: "0339 0067473" },
   ],
 };
